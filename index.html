@@ -107,7 +107,7 @@
                         <div class="flex items-center justify-end gap-1.5">
                             <span id="header-faction" class="text-[11px] font-bold px-1.5 rounded bg-emerald-500/20 text-emerald-400">ЛСа</span>
                             <span id="header-rank" class="text-[11px] text-gray-400">Рядовой</span>
-                            <span id="header-leadership-badge" class="hidden text-[11px] font-bold px-1.5 rounded bg-indigo-500/20 text-indigo-400">РУКОВОДСТВО</span>
+                            <span id="header-leadership-badge" class="hidden text-[11px] font-bold px-1.5 rounded bg-indigo-500/20 text-indigo-400">РУК-ВО</span>
                             <span id="header-role-badge" class="hidden text-[11px] font-bold px-1.5 rounded bg-red-500/20 text-red-400">СЛЕДЯЩИЙ</span>
                         </div>
                     </div>
@@ -267,7 +267,7 @@
                                 <h2 id="stat-nickname" class="text-xl sm:text-2xl font-black text-white">Nick_Name</h2>
                                 <span id="stat-faction-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-400 border border-amber-500/30">ЛСа</span>
                                 <span id="stat-rank-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-[#272a33] text-gray-300">Должность</span>
-                                <span id="stat-leadership-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-400 border border-indigo-500/30"><i class="fa-solid fa-crown mr-1"></i>Руководство</span>
+                                <span id="stat-leadership-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-400 border border-indigo-500/30"><i class="fa-solid fa-crown mr-1"></i>РУК-ВО</span>
                             </div>
                             <p class="text-xs sm:text-sm text-gray-400 mt-1">
                                 Общий опыт: <span id="stat-total-exp" class="text-white font-bold">0 EXP</span> • 
@@ -333,17 +333,17 @@
                                 Смена заданий через: <span id="quest-rotation-timer" class="font-hud text-sm tracking-wider text-white">00:00:00</span>
                             </span>
                             <span id="quest-pool-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#181a20] text-gray-400 border border-[#272a33]">
-                                Рандомные: 0 • Ежедневных: 0 • Сезонных: 0
+                                Смена 3ч: 0 • Ежедневных: 0 • Сезонных: 0
                             </span>
                         </div>
-                        <p class="text-xs text-gray-400 mt-1">Обязательно наличие <code class="text-amber-400">/time</code> или боди-камеры • Задания обновляются каждые 3 часа, ежедневные — в 00:00 МСК</p>
+                        <p class="text-xs text-gray-400 mt-1">Обязательно наличие <code class="text-amber-400">/time</code> или боди-камеры • Повторяемые задачи обновляются каждые 3 часа, ежедневные — в 00:00 МСК</p>
                     </div>
                     <div class="flex flex-wrap gap-1.5 bg-[#16181d] p-1 rounded-xl border border-[#272a33]">
                         <button onclick="filterQuests('all')" id="q-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-black">Все</button>
-                        <button onclick="filterQuests('daily')" id="q-filter-daily" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white">Рандомные задания (раз в 3ч)</button>
+                        <button onclick="filterQuests('daily')" id="q-filter-daily" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white">Смена каждые 3ч</button>
                         <button onclick="filterQuests('daily_once')" id="q-filter-daily_once" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white">Раз в день</button>
                         <button onclick="filterQuests('one_time')" id="q-filter-one_time" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white">Сезонные</button>
-                        <button onclick="filterQuests('leadership')" id="q-filter-leadership" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-400 hover:text-white"><i class="fa-solid fa-crown mr-1"></i>Руководство</button>
+                        <button onclick="filterQuests('leadership')" id="q-filter-leadership" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-400 hover:text-white"><i class="fa-solid fa-crown mr-1"></i>РУК-ВО</button>
                     </div>
                 </div>
                 <div id="quests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -479,11 +479,11 @@
                     </div>
                 </div>
 
-                <!-- 5.5 Бойцы и Админы (Руководство, ЧС / Бан, Админы) -->
+                <!-- 5.5 Бойцы и Админы (Ранги, Руководство, ЧС / Бан, Админы) -->
                 <div id="admin-panel-users" class="hidden space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <input type="text" id="admin-user-search" oninput="renderAdminUsers()" placeholder="Поиск по нику..." class="px-4 py-2 rounded-xl bg-[#101114] border border-[#272a33] text-sm text-white focus:border-amber-500 focus:outline-none w-full sm:w-72">
-                        <span class="text-xs text-gray-400">EXP, выдача статуса «Руководство», ЧС мероприятия и права следящих</span>
+                        <span class="text-xs text-gray-400">Изменение ранга, EXP, выдача статуса «РУК-ВО», ЧС и права следящих</span>
                     </div>
                     <div class="card-glass rounded-2xl overflow-hidden">
                         <div class="overflow-x-auto">
@@ -491,7 +491,7 @@
                                 <thead>
                                     <tr class="border-b border-[#272a33] bg-[#121317] text-xs uppercase text-gray-400">
                                         <th class="p-4">Nick_Name</th>
-                                        <th class="p-4">Фракция / Должность</th>
+                                        <th class="p-4">Фракция / Должность (Ранг)</th>
                                         <th class="p-4">/stats</th>
                                         <th class="p-4">Опыт (EXP)</th>
                                         <th class="p-4">Статус / Роль</th>
@@ -519,22 +519,26 @@
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <div class="card-glass rounded-2xl p-5 space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h4 class="font-bold text-white text-base"><i class="fa-solid fa-plus-circle text-amber-500 mr-2"></i>Добавить задание</h4>
-                                <span id="admin-total-quests-count" class="text-xs font-bold text-gray-400">Всего: 0</span>
+                                <h4 class="font-bold text-white text-base" id="quest-form-heading"><i class="fa-solid fa-plus-circle text-amber-500 mr-2"></i>Добавить задание</h4>
+                                <div class="flex items-center gap-2">
+                                    <span id="admin-total-quests-count" class="text-xs font-bold text-gray-400">Всего: 0</span>
+                                    <button type="button" id="cancel-edit-quest-btn" onclick="cancelEditQuest()" class="hidden text-xs text-gray-400 hover:text-white underline">Отмена</button>
+                                </div>
                             </div>
-                            <form onsubmit="adminAddQuest(event)" class="space-y-3">
-                                <input type="text" id="new-q-title" required placeholder="Название задания" class="w-full px-3 py-2 rounded-lg bg-[#101114] border border-[#272a33] text-sm text-white">
-                                <textarea id="new-q-desc" required placeholder="Условия выполнения (+ /time или боди-камера)" rows="2" class="w-full px-3 py-2 rounded-lg bg-[#101114] border border-[#272a33] text-sm text-white"></textarea>
+                            <form onsubmit="adminSaveQuest(event)" class="space-y-3">
+                                <input type="hidden" id="edit-q-id" value="">
+                                <input type="text" id="new-q-title" required placeholder="Название задания" class="w-full px-3 py-2 rounded-lg bg-[#101114] border border-[#272a33] text-sm text-white focus:border-amber-500 focus:outline-none">
+                                <textarea id="new-q-desc" required placeholder="Условия выполнения (+ /time или боди-камера)" rows="2" class="w-full px-3 py-2 rounded-lg bg-[#101114] border border-[#272a33] text-sm text-white focus:border-amber-500 focus:outline-none"></textarea>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <input type="number" id="new-q-exp" required min="1" max="5000" placeholder="EXP (например, 30)" class="w-full px-3 py-2 rounded-lg bg-[#101114] border border-[#272a33] text-sm text-white">
-                                    <select id="new-q-type" class="w-full px-3 py-2 rounded-lg bg-[#101114] border border-[#272a33] text-sm text-white">
+                                    <input type="number" id="new-q-exp" required min="1" max="5000" placeholder="EXP (например, 30)" class="w-full px-3 py-2 rounded-lg bg-[#101114] border border-[#272a33] text-sm text-white focus:border-amber-500 focus:outline-none">
+                                    <select id="new-q-type" class="w-full px-3 py-2 rounded-lg bg-[#101114] border border-[#272a33] text-sm text-white focus:border-amber-500 focus:outline-none">
                                         <option value="daily">Повторяемое (смена через 3ч)</option>
                                         <option value="daily_once">Ежедневное (1 раз в день)</option>
                                         <option value="one_time">Единоразовое (1 раз за сезон)</option>
-                                        <option value="leadership">Для руководства (повторяемое)</option>
+                                        <option value="leadership">Для РУК-ВО (повторяемое)</option>
                                     </select>
                                 </div>
-                                <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm transition">Добавить задание</button>
+                                <button type="submit" id="save-quest-btn" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm transition">Добавить задание</button>
                             </form>
 
                             <div class="pt-3 border-t border-[#272a33] space-y-2 max-h-80 overflow-y-auto" id="admin-quests-manage-list"></div>
@@ -639,6 +643,33 @@
                 <div class="flex gap-2 pt-2">
                     <button type="button" onclick="closeSubmitModal()" class="flex-1 py-2.5 rounded-xl bg-[#272a33] text-gray-300 font-bold text-sm">Отмена</button>
                     <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm">Отправить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ИЗМЕНЕНИЕ РАНГА / ДОЛЖНОСТИ УЧАСТНИКА -->
+    <div id="rank-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="card-glass rounded-2xl max-w-md w-full p-6 space-y-4 border border-sky-500/40 shadow-2xl">
+            <div class="flex justify-between items-center">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-ranking-star text-sky-400"></i> Изменение ранга участника
+                </h3>
+                <button onclick="closeRankModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="bg-[#101114] p-3 rounded-xl border border-[#272a33] flex items-center justify-between">
+                <span class="text-xs text-gray-400">Участник:</span>
+                <span id="rank-modal-nickname" class="font-bold text-white text-sm">Nick_Name</span>
+            </div>
+            <form onsubmit="handleRankSubmit(event)" class="space-y-4">
+                <input type="hidden" id="rank-modal-uid">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Новая должность и ранг</label>
+                    <input type="text" id="rank-modal-input" required placeholder="Например: Капитан [6]" class="w-full px-3.5 py-2.5 rounded-xl bg-[#101114] border border-[#272a33] text-white text-sm focus:border-sky-500 focus:outline-none">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeRankModal()" class="flex-1 py-2.5 rounded-xl bg-[#272a33] text-gray-300 font-bold text-sm">Отмена</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-black font-bold text-sm">Сохранить ранг</button>
                 </div>
             </form>
         </div>
@@ -779,7 +810,7 @@
             return `${nickname.trim().toLowerCase()}@mo-redrock.local`;
         }
 
-        // Ротация повторяемых заданий каждые 3 часа (синхронизировано по МСК)
+        // Обновление списка повторяемых заданий каждые 3 часа (синхронизировано по МСК)
         const ROTATION_INTERVAL_MS = 3 * 3600 * 1000;
         const DAY_INTERVAL_MS = 24 * 3600 * 1000;
         const ACTIVE_QUESTS_LIMIT = 10;
@@ -804,7 +835,7 @@
             };
         }
 
-        // Ротация касается только обычных повторяемых заданий (type === 'daily' или не задан)
+        // Смена каждые 3 часа касается только обычных повторяемых заданий (type === 'daily' или не задан)
         function getActiveRotatedQuests(allQuests, windowId = getRotationWindowId()) {
             if (!allQuests || allQuests.length === 0) return [];
             const repeatable = allQuests
@@ -1358,7 +1389,7 @@
             document.getElementById('stat-leadership-badge').classList.toggle('hidden', !u.isLeadership);
             document.getElementById('tab-btn-admin').classList.toggle('hidden', !isAdmin);
 
-            // Показываем кнопку фильтра «Руководство» тем, у кого открыт доступ
+            // Показываем кнопку фильтра «РУК-ВО» тем, у кого открыт доступ
             const leaderFilterBtn = document.getElementById('q-filter-leadership');
             if (leaderFilterBtn) {
                 leaderFilterBtn.classList.toggle('hidden', !hasLeadership);
@@ -1468,8 +1499,8 @@
 
             const poolBadge = document.getElementById('quest-pool-badge');
             if (poolBadge) {
-                let text = `Рандомные: ${activeRotated.length} • Раз в день: ${dailyOnceQuests.length} • Сезонных: ${oneTimeQuests.length}`;
-                if (canSeeLeadership) text += ` • Руководство: ${leadershipQuests.length}`;
+                let text = `Смена 3ч: ${activeRotated.length} • Раз в день: ${dailyOnceQuests.length} • Сезонных: ${oneTimeQuests.length}`;
+                if (canSeeLeadership) text += ` • РУК-ВО: ${leadershipQuests.length}`;
                 poolBadge.textContent = text;
             }
 
@@ -1507,13 +1538,13 @@
                 );
 
                 // Бейдж типа задания
-                let typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-400">Рандомные (3ч)</span>`;
+                let typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-400">Смена 3ч</span>`;
                 if (qType === 'daily_once') {
                     typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">Раз в день</span>`;
                 } else if (qType === 'one_time') {
                     typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-400">Сезонное (1 раз)</span>`;
                 } else if (qType === 'leadership') {
-                    typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400"><i class="fa-solid fa-crown mr-1"></i>Для руководства</span>`;
+                    typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400"><i class="fa-solid fa-crown mr-1"></i>Для РУК-ВО</span>`;
                 }
 
                 let actionBtn = `<button onclick="openSubmitModal('${q.id}')" class="w-full py-2 rounded-xl bg-[#22252e] hover:bg-amber-500 hover:text-black text-white text-xs font-bold transition">Сдать отчет</button>`;
@@ -1608,7 +1639,7 @@
             const quest = state.quests.find(q => q.id === questId);
             if (!quest) return;
             if (quest.type === 'leadership' && !state.currentUser.isLeadership && state.currentUser.role !== 'admin') {
-                showToast('Это задание доступно только руководству!', 'error');
+                showToast('Это задание доступно только РУК-ВО!', 'error');
                 return;
             }
             document.getElementById('modal-quest-id').value = quest.id;
@@ -1631,7 +1662,7 @@
             const quest = state.quests.find(q => q.id === questId);
 
             if (quest.type === 'leadership' && !state.currentUser.isLeadership && state.currentUser.role !== 'admin') {
-                showToast('Нет доступа к заданиям руководства!', 'error');
+                showToast('Нет доступа к заданиям РУК-ВО!', 'error');
                 return;
             }
 
@@ -1679,14 +1710,36 @@
             showToast(`Ник ${nick} скопирован!`, 'info');
         };
 
-        // ВЫДАЧА / СНЯТИЕ СТАТУСА РУКОВОДСТВА
+        // ИЗМЕНЕНИЕ РАНГА / ДОЛЖНОСТИ УЧАСТНИКА
+        window.openRankModal = (uid, nickname, currentRank) => {
+            document.getElementById('rank-modal-uid').value = uid;
+            document.getElementById('rank-modal-nickname').textContent = nickname;
+            document.getElementById('rank-modal-input').value = currentRank || '';
+            document.getElementById('rank-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('rank-modal-input').focus(), 50);
+        };
+
+        window.closeRankModal = () => document.getElementById('rank-modal').classList.add('hidden');
+
+        window.handleRankSubmit = async (e) => {
+            e.preventDefault();
+            const uid = document.getElementById('rank-modal-uid').value;
+            const newRank = document.getElementById('rank-modal-input').value.trim();
+            if (!newRank) return;
+
+            await updateDoc(doc(db, 'users', uid), { rank: newRank });
+            closeRankModal();
+            showToast(`Должность и ранг обновлены на «${newRank}»!`, 'success');
+        };
+
+        // ВЫДАЧА / СНЯТИЕ СТАТУСА РУК-ВО
         window.adminToggleLeadership = async (uid, nickname, currentStatus) => {
             const nextStatus = !currentStatus;
             await updateDoc(doc(db, 'users', uid), { isLeadership: nextStatus });
             showToast(
                 nextStatus
-                    ? `Бойцу ${nickname} открыт доступ к заданиям руководства!`
-                    : `Статус руководства снят с ${nickname}.`,
+                    ? `Бойцу ${nickname} открыт доступ к заданиям РУК-ВО!`
+                    : `Статус РУК-ВО снят с ${nickname}.`,
                 'success'
             );
         };
@@ -1943,6 +1996,7 @@
                 const isAdmin = u.role === 'admin';
                 const isLead = !!u.isLeadership;
                 const banned = isUserActivelyBanned(u);
+                const escapedRank = (u.rank || '').replace(/'/g, "\\'");
 
                 let statusBadges = [];
                 if (isAdmin) {
@@ -1951,7 +2005,7 @@
                     statusBadges.push(`<span class="px-2 py-0.5 rounded text-xs font-bold bg-gray-500/20 text-gray-400">Боец</span>`);
                 }
                 if (isLead) {
-                    statusBadges.push(`<span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/20 text-indigo-400"><i class="fa-solid fa-crown mr-1"></i>Руководство</span>`);
+                    statusBadges.push(`<span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/20 text-indigo-400"><i class="fa-solid fa-crown mr-1"></i>РУК-ВО</span>`);
                 }
 
                 let statusHtml = `<div class="flex flex-wrap gap-1">${statusBadges.join('')}</div>`;
@@ -1967,7 +2021,7 @@
 
                 const leadBtn = isAdmin ? '' : `
                     <button onclick="adminToggleLeadership('${u.uid}', '${u.nickname}', ${isLead})" class="px-2.5 py-1 rounded ${isLead ? 'bg-indigo-500 text-white hover:bg-indigo-600' : 'bg-indigo-500/20 text-indigo-400 hover:bg-indigo-500 hover:text-white'} text-xs font-bold transition">
-                        ${isLead ? 'Снять рук.' : 'Руководство'}
+                        ${isLead ? 'Снять рук-во' : 'РУК-ВО'}
                     </button>
                 `;
 
@@ -1981,7 +2035,10 @@
                         <td class="p-4 font-bold text-white">${u.nickname}</td>
                         <td class="p-4 text-xs">
                             <span class="px-2 py-0.5 rounded bg-[#272a33] font-bold">${u.faction}</span>
-                            <span class="text-gray-400 ml-1">${u.rank || ''}</span>
+                            <button onclick="openRankModal('${u.uid}', '${u.nickname}', '${escapedRank}')" title="Изменить должность и ранг" class="text-gray-300 hover:text-sky-400 ml-1.5 inline-flex items-center gap-1 transition">
+                                <span>${u.rank || 'Не указан'}</span>
+                                <i class="fa-solid fa-pen text-[10px] text-gray-500"></i>
+                            </button>
                         </td>
                         <td class="p-4">
                             ${u.statsUrl ? `<a href="${u.statsUrl}" target="_blank" class="text-blue-400 hover:underline text-xs">/stats</a>` : '—'}
@@ -1989,6 +2046,9 @@
                         <td class="p-4 font-mono font-bold text-amber-400">${u.exp || 0} EXP</td>
                         <td class="p-4">${statusHtml}</td>
                         <td class="p-4 text-right space-x-1 whitespace-nowrap">
+                            <button onclick="openRankModal('${u.uid}', '${u.nickname}', '${escapedRank}')" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-400 hover:bg-sky-500 hover:text-black text-xs font-bold transition">
+                                Ранг
+                            </button>
                             <button onclick="adminEditUserExp('${u.uid}', '${u.nickname}', ${u.exp || 0})" class="px-2.5 py-1 rounded bg-[#272a33] hover:bg-amber-500 hover:text-black text-xs font-bold transition">
                                 ± EXP
                             </button>
@@ -2015,7 +2075,7 @@
                 const dayCount = state.quests.filter(q => q.type === 'daily_once').length;
                 const oneCount = state.quests.filter(q => q.type === 'one_time').length;
                 const leadCount = state.quests.filter(q => q.type === 'leadership').length;
-                totalQBadge.textContent = `Ротация: ${rotCount} • День: ${dayCount} • Сезон: ${oneCount} • Рук-во: ${leadCount}`;
+                totalQBadge.textContent = `Смена 3ч: ${rotCount} • День: ${dayCount} • Сезон: ${oneCount} • РУК-ВО: ${leadCount}`;
             }
 
             if (seedBanner) {
@@ -2024,21 +2084,26 @@
 
             qList.innerHTML = state.quests.map(q => {
                 const qType = q.type || 'daily';
-                let badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-400">Ротация 3ч</span>`;
+                let badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-400">Смена 3ч</span>`;
                 if (qType === 'daily_once') badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400">Раз в день</span>`;
                 if (qType === 'one_time') badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-400">Сезонное</span>`;
-                if (qType === 'leadership') badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-400">Руководство</span>`;
+                if (qType === 'leadership') badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-400">РУК-ВО</span>`;
 
                 return `
                     <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#101114] border border-[#272a33] text-xs">
-                        <div>
+                        <div class="min-w-0">
                             <b class="text-white">${q.title}</b> <span class="text-amber-400 font-bold">(+${q.rewardExp} EXP)</span>
                             ${badgeHtml}
                             <div class="text-gray-500 truncate max-w-xs">${q.description}</div>
                         </div>
-                        <button onclick="adminDeleteQuest('${q.id}')" class="px-2.5 py-1.5 rounded bg-red-500/20 text-red-400 hover:bg-red-500 hover:text-white font-bold">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="adminEditQuest('${q.id}')" title="Редактировать задание" class="px-2.5 py-1.5 rounded bg-sky-500/20 text-sky-400 hover:bg-sky-500 hover:text-black font-bold transition">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button onclick="adminDeleteQuest('${q.id}')" title="Удалить задание" class="px-2.5 py-1.5 rounded bg-red-500/20 text-red-400 hover:bg-red-500 hover:text-white font-bold transition">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
                     </div>
                 `;
             }).join('');
@@ -2064,6 +2129,35 @@
                 `;
             }).join('');
         }
+
+        window.adminEditQuest = (questId) => {
+            const quest = state.quests.find(q => q.id === questId);
+            if (!quest) return;
+            document.getElementById('edit-q-id').value = quest.id;
+            document.getElementById('new-q-title').value = quest.title;
+            document.getElementById('new-q-desc').value = quest.description;
+            document.getElementById('new-q-exp').value = quest.rewardExp;
+            document.getElementById('new-q-type').value = quest.type || 'daily';
+
+            document.getElementById('quest-form-heading').innerHTML = `<i class="fa-solid fa-pen text-sky-400 mr-2"></i>Редактирование задания`;
+            document.getElementById('save-quest-btn').textContent = 'Сохранить изменения';
+            document.getElementById('save-quest-btn').className = 'w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-black font-bold text-sm transition';
+            document.getElementById('cancel-edit-quest-btn').classList.remove('hidden');
+            document.getElementById('new-q-title').focus();
+        };
+
+        window.cancelEditQuest = () => {
+            document.getElementById('edit-q-id').value = '';
+            document.getElementById('new-q-title').value = '';
+            document.getElementById('new-q-desc').value = '';
+            document.getElementById('new-q-exp').value = '';
+            document.getElementById('new-q-type').value = 'daily';
+
+            document.getElementById('quest-form-heading').innerHTML = `<i class="fa-solid fa-plus-circle text-amber-500 mr-2"></i>Добавить задание`;
+            document.getElementById('save-quest-btn').textContent = 'Добавить задание';
+            document.getElementById('save-quest-btn').className = 'w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm transition';
+            document.getElementById('cancel-edit-quest-btn').classList.add('hidden');
+        };
 
         window.adminEditReward = (level) => {
             const reward = state.rewards.find(r => r.level === level);
@@ -2105,7 +2199,7 @@
                 { title: 'Постовая служба', description: 'Отстоять на любом посту базы 30 минут с докладами каждые 10 минут (/time).', rewardExp: 25, type: 'daily' },
                 { title: 'Снабжение ПД', description: 'Доставить 3 фуры боеприпасов в полицейский департамент (/time).', rewardExp: 35, type: 'daily' },
                 { title: 'Ежедневная норма завода', description: 'Изготовить 50 материалов на военном заводе за сутки (/jobprogress + /time).', rewardExp: 40, type: 'daily_once' },
-                { title: 'Проведение собеседования (Рук.)', description: 'Провести полноценный призыв в организацию (/time).', rewardExp: 45, type: 'leadership' },
+                { title: 'Проведение собеседования (Рук-во)', description: 'Провести полноценный призыв в организацию (/time).', rewardExp: 45, type: 'leadership' },
                 { title: 'Карьерный рост', description: 'Повыситься до 5-го ранга во время действия сезона.', rewardExp: 100, type: 'one_time' }
             ];
             const defaultRewards = [
@@ -2198,20 +2292,32 @@
             showToast('Приз отмечен как выданный и занесен в логи!', 'success');
         };
 
-        window.adminAddQuest = async (e) => {
+        window.adminSaveQuest = async (e) => {
             e.preventDefault();
-            await addDoc(collection(db, 'quests'), {
+            const editId = document.getElementById('edit-q-id').value;
+            const payload = {
                 title: document.getElementById('new-q-title').value.trim(),
                 description: document.getElementById('new-q-desc').value.trim(),
                 rewardExp: Number(document.getElementById('new-q-exp').value),
                 type: document.getElementById('new-q-type').value
-            });
-            e.target.reset();
-            showToast('Задание добавлено!', 'success');
+            };
+
+            if (editId) {
+                await updateDoc(doc(db, 'quests', editId), payload);
+                cancelEditQuest();
+                showToast('Задание обновлено!', 'success');
+            } else {
+                await addDoc(collection(db, 'quests'), payload);
+                e.target.reset();
+                showToast('Задание добавлено!', 'success');
+            }
         };
 
         window.adminDeleteQuest = async (id) => {
             if (!confirm('Удалить это задание?')) return;
+            if (document.getElementById('edit-q-id').value === id) {
+                cancelEditQuest();
+            }
             await deleteDoc(doc(db, 'quests', id));
             showToast('Задание удалено', 'info');
         };
