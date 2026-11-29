@@ -333,7 +333,7 @@
                                 Смена заданий через: <span id="quest-rotation-timer" class="font-hud text-sm tracking-wider text-white">00:00:00</span>
                             </span>
                             <span id="quest-pool-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#181a20] text-gray-400 border border-[#272a33]">
-                                Смена 3ч: 0 • Ежедневных: 0 • Сезонных: 0
+                                Рандомные задания: 0 • Ежедневных: 0 • Сезонных: 0
                             </span>
                         </div>
                         <p class="text-xs text-gray-400 mt-1">Обязательно наличие <code class="text-amber-400">/time</code> или боди-камеры • Повторяемые задачи обновляются каждые 3 часа, ежедневные — в 00:00 МСК</p>
@@ -1499,8 +1499,8 @@
 
             const poolBadge = document.getElementById('quest-pool-badge');
             if (poolBadge) {
-                let text = `Смена 3ч: ${activeRotated.length} • Раз в день: ${dailyOnceQuests.length} • Сезонных: ${oneTimeQuests.length}`;
-                if (canSeeLeadership) text += ` • РУК-ВО: ${leadershipQuests.length}`;
+                let text = `Рандомные задания: ${activeRotated.length} • Раз в день: ${dailyOnceQuests.length} • Сезонных: ${oneTimeQuests.length}`;
+                if (canSeeLeadership) text += ` • Руководство: ${leadershipQuests.length}`;
                 poolBadge.textContent = text;
             }
 
@@ -1538,13 +1538,13 @@
                 );
 
                 // Бейдж типа задания
-                let typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-400">Смена 3ч</span>`;
+                let typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-400">Рандомные задания</span>`;
                 if (qType === 'daily_once') {
                     typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">Раз в день</span>`;
                 } else if (qType === 'one_time') {
                     typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-400">Сезонное (1 раз)</span>`;
                 } else if (qType === 'leadership') {
-                    typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400"><i class="fa-solid fa-crown mr-1"></i>Для РУК-ВО</span>`;
+                    typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400"><i class="fa-solid fa-crown mr-1"></i>Для руководства</span>`;
                 }
 
                 let actionBtn = `<button onclick="openSubmitModal('${q.id}')" class="w-full py-2 rounded-xl bg-[#22252e] hover:bg-amber-500 hover:text-black text-white text-xs font-bold transition">Сдать отчет</button>`;
@@ -2075,7 +2075,7 @@
                 const dayCount = state.quests.filter(q => q.type === 'daily_once').length;
                 const oneCount = state.quests.filter(q => q.type === 'one_time').length;
                 const leadCount = state.quests.filter(q => q.type === 'leadership').length;
-                totalQBadge.textContent = `Смена 3ч: ${rotCount} • День: ${dayCount} • Сезон: ${oneCount} • РУК-ВО: ${leadCount}`;
+                totalQBadge.textContent = `Рандомные задания: ${rotCount} • День: ${dayCount} • Сезон: ${oneCount} • Руководство: ${leadCount}`;
             }
 
             if (seedBanner) {
@@ -2084,10 +2084,10 @@
 
             qList.innerHTML = state.quests.map(q => {
                 const qType = q.type || 'daily';
-                let badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-400">Смена 3ч</span>`;
+                let badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-400">Рандомные задания</span>`;
                 if (qType === 'daily_once') badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400">Раз в день</span>`;
                 if (qType === 'one_time') badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-400">Сезонное</span>`;
-                if (qType === 'leadership') badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-400">РУК-ВО</span>`;
+                if (qType === 'leadership') badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-400">Руководство</span>`;
 
                 return `
                     <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#101114] border border-[#272a33] text-xs">
