@@ -1468,7 +1468,7 @@
 
             const poolBadge = document.getElementById('quest-pool-badge');
             if (poolBadge) {
-                let text = `Ротация: ${activeRotated.length} • Раз в день: ${dailyOnceQuests.length} • Сезонных: ${oneTimeQuests.length}`;
+                let text = `Рандомные: ${activeRotated.length} • Раз в день: ${dailyOnceQuests.length} • Сезонных: ${oneTimeQuests.length}`;
                 if (canSeeLeadership) text += ` • Руководство: ${leadershipQuests.length}`;
                 poolBadge.textContent = text;
             }
