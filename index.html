@@ -1590,7 +1590,7 @@
                 const lvl = calculatePlayerProgress(u.exp || 0).level;
                 const rankIcon = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
                 const isMe = u.uid === state.currentUser.uid;
-                const leadTag = u.isLeadership ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-400 ml-1">РУК</span>` : '';
+                const leadTag = u.isLeadership ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-400 ml-1">РУК-ВО</span>` : '';
 
                 return `
                     <tr class="${isMe ? 'bg-amber-500/10' : 'hover:bg-[#1a1d24]'}">
