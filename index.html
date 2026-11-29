@@ -107,6 +107,7 @@
                         <div class="flex items-center justify-end gap-1.5">
                             <span id="header-faction" class="text-[11px] font-bold px-1.5 rounded bg-emerald-500/20 text-emerald-400">ЛСа</span>
                             <span id="header-rank" class="text-[11px] text-gray-400">Рядовой</span>
+                            <span id="header-leadership-badge" class="hidden text-[11px] font-bold px-1.5 rounded bg-indigo-500/20 text-indigo-400">РУКОВОДСТВО</span>
                             <span id="header-role-badge" class="hidden text-[11px] font-bold px-1.5 rounded bg-red-500/20 text-red-400">СЛЕДЯЩИЙ</span>
                         </div>
                     </div>
@@ -266,6 +267,7 @@
                                 <h2 id="stat-nickname" class="text-xl sm:text-2xl font-black text-white">Nick_Name</h2>
                                 <span id="stat-faction-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-400 border border-amber-500/30">ЛСа</span>
                                 <span id="stat-rank-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-[#272a33] text-gray-300">Должность</span>
+                                <span id="stat-leadership-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-400 border border-indigo-500/30"><i class="fa-solid fa-crown mr-1"></i>Руководство</span>
                             </div>
                             <p class="text-xs sm:text-sm text-gray-400 mt-1">
                                 Общий опыт: <span id="stat-total-exp" class="text-white font-bold">0 EXP</span> • 
@@ -331,15 +333,17 @@
                                 Смена заданий через: <span id="quest-rotation-timer" class="font-hud text-sm tracking-wider text-white">00:00:00</span>
                             </span>
                             <span id="quest-pool-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#181a20] text-gray-400 border border-[#272a33]">
-                                В ротации: 0 из 0 • Сезонных: 0
+                                Ротация: 0 • Ежедневных: 0 • Сезонных: 0
                             </span>
                         </div>
-                        <p class="text-xs text-gray-400 mt-1">Обязательно наличие <code class="text-amber-400">/time</code> или боди-камеры • На рандом 10 заданий обновляются каждые 3 часа</p>
+                        <p class="text-xs text-gray-400 mt-1">Обязательно наличие <code class="text-amber-400">/time</code> или активной боди-камеры • Задания обновляются каждые 3 часа, ежедневные — в 00:00 МСК</p>
                     </div>
-                    <div class="flex gap-2 bg-[#16181d] p-1 rounded-xl border border-[#272a33]">
+                    <div class="flex flex-wrap gap-1.5 bg-[#16181d] p-1 rounded-xl border border-[#272a33]">
                         <button onclick="filterQuests('all')" id="q-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-black">Все</button>
-                        <button onclick="filterQuests('daily')" id="q-filter-daily" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white">Повторяемые</button>
-                        <button onclick="filterQuests('one_time')" id="q-filter-one_time" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white">Единоразовые</button>
+                        <button onclick="filterQuests('daily')" id="q-filter-daily" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white">Ротация (3ч)</button>
+                        <button onclick="filterQuests('daily_once')" id="q-filter-daily_once" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white">Раз в день</button>
+                        <button onclick="filterQuests('one_time')" id="q-filter-one_time" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white">Сезонные</button>
+                        <button onclick="filterQuests('leadership')" id="q-filter-leadership" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-400 hover:text-white"><i class="fa-solid fa-crown mr-1"></i>Руководство</button>
                     </div>
                 </div>
                 <div id="quests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -475,11 +479,11 @@
                     </div>
                 </div>
 
-                <!-- 5.5 Бойцы и Админы (включая ЧС / Бан) -->
+                <!-- 5.5 Бойцы и Админы (Руководство, ЧС / Бан, Админы) -->
                 <div id="admin-panel-users" class="hidden space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <input type="text" id="admin-user-search" oninput="renderAdminUsers()" placeholder="Поиск по нику..." class="px-4 py-2 rounded-xl bg-[#101114] border border-[#272a33] text-sm text-white focus:border-amber-500 focus:outline-none w-full sm:w-72">
-                        <span class="text-xs text-gray-400">Выдача/списание EXP, блокировка в ЧС мероприятия и назначение следящих</span>
+                        <span class="text-xs text-gray-400">EXP, выдача статуса «Руководство», ЧС мероприятия и права следящих</span>
                     </div>
                     <div class="card-glass rounded-2xl overflow-hidden">
                         <div class="overflow-x-auto">
@@ -505,7 +509,7 @@
                     <div id="seed-banner" class="card-glass rounded-2xl p-4 border border-amber-500/40 flex flex-wrap items-center justify-between gap-4">
                         <div class="text-xs">
                             <b class="text-amber-400 text-sm block">База заданий и уровней сейчас пуста</b>
-                            <span class="text-gray-400">Вы можете в один клик загрузить готовый шаблон (4 задания и 10 уровней наград), а затем отредактировать их под себя.</span>
+                            <span class="text-gray-400">Вы можете в один клик загрузить готовый шаблон заданий и уровней, а затем отредактировать их под себя.</span>
                         </div>
                         <button onclick="seedDefaultData()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs transition shrink-0">
                             <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Загрузить стартовый шаблон БП
@@ -514,18 +518,20 @@
 
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <div class="card-glass rounded-2xl p-5 space-y-4">
-                            <div class="flex items-center justify-between">
-                                <h4 class="font-bold text-white text-base"><i class="fa-solid fa-plus-circle text-amber-500 mr-2"></i>Добавить задание в общий пул</h4>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-white text-base"><i class="fa-solid fa-plus-circle text-amber-500 mr-2"></i>Добавить задание</h4>
                                 <span id="admin-total-quests-count" class="text-xs font-bold text-gray-400">Всего: 0</span>
                             </div>
                             <form onsubmit="adminAddQuest(event)" class="space-y-3">
                                 <input type="text" id="new-q-title" required placeholder="Название задания" class="w-full px-3 py-2 rounded-lg bg-[#101114] border border-[#272a33] text-sm text-white">
                                 <textarea id="new-q-desc" required placeholder="Условия выполнения (+ /time или боди-камера)" rows="2" class="w-full px-3 py-2 rounded-lg bg-[#101114] border border-[#272a33] text-sm text-white"></textarea>
-                                <div class="grid grid-cols-2 gap-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <input type="number" id="new-q-exp" required min="1" max="5000" placeholder="EXP (например, 30)" class="w-full px-3 py-2 rounded-lg bg-[#101114] border border-[#272a33] text-sm text-white">
                                     <select id="new-q-type" class="w-full px-3 py-2 rounded-lg bg-[#101114] border border-[#272a33] text-sm text-white">
-                                        <option value="daily">Повторяемое (каждые 3ч)</option>
+                                        <option value="daily">Повторяемое (смена через 3ч)</option>
+                                        <option value="daily_once">Ежедневное (1 раз в день)</option>
                                         <option value="one_time">Единоразовое (1 раз за сезон)</option>
+                                        <option value="leadership">Для руководства (повторяемое)</option>
                                     </select>
                                 </div>
                                 <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm transition">Добавить задание</button>
@@ -775,10 +781,16 @@
 
         // Ротация повторяемых заданий каждые 3 часа (синхронизировано по МСК)
         const ROTATION_INTERVAL_MS = 3 * 3600 * 1000;
+        const DAY_INTERVAL_MS = 24 * 3600 * 1000;
         const ACTIVE_QUESTS_LIMIT = 10;
 
         function getRotationWindowId(ts = Date.now()) {
             return Math.floor((ts + 3 * 3600 * 1000) / ROTATION_INTERVAL_MS);
+        }
+
+        // Календарный день по МСК (UTC+3) для ежедневных заданий (1 раз в день)
+        function getMskDayId(ts = Date.now()) {
+            return Math.floor((ts + 3 * 3600 * 1000) / DAY_INTERVAL_MS);
         }
 
         function mulberry32(seed) {
@@ -792,10 +804,11 @@
             };
         }
 
+        // Ротация касается только обычных повторяемых заданий (type === 'daily' или не задан)
         function getActiveRotatedQuests(allQuests, windowId = getRotationWindowId()) {
             if (!allQuests || allQuests.length === 0) return [];
             const repeatable = allQuests
-                .filter(q => q.type !== 'one_time')
+                .filter(q => (q.type || 'daily') === 'daily')
                 .sort((a, b) => (a.id || '').localeCompare(b.id || ''));
 
             if (repeatable.length <= ACTIVE_QUESTS_LIMIT) return repeatable;
@@ -814,10 +827,9 @@
             return `${d.toLocaleDateString('ru-RU')} ${d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}`;
         }
 
-        // Проверка активности блокировки (ЧС мероприятия)
         function isUserActivelyBanned(u) {
             if (!u || !u.isBanned) return false;
-            if (!u.banUntil) return true; // Бессрочный ЧС
+            if (!u.banUntil) return true;
             return Date.now() < u.banUntil;
         }
 
@@ -828,6 +840,7 @@
             lbFilter: 'all',
             logType: 'payouts',
             lastRotationWindow: getRotationWindowId(),
+            lastMskDay: getMskDayId(),
             quests: [],
             rewards: [],
             submissions: [],
@@ -843,7 +856,6 @@
             }
         };
 
-        // Хранение прочитанных уведомлений о выдаче призов в localStorage
         function getSeenPayoutIds(uid) {
             try {
                 return JSON.parse(localStorage.getItem(`bp_seen_payouts_${uid}`) || '[]');
@@ -1085,7 +1097,6 @@
 
             const diff = u.banUntil - Date.now();
             if (diff <= 0) {
-                // Автоматическое снятие истекшего бана
                 updateDoc(doc(db, 'users', u.uid), {
                     isBanned: false,
                     banReason: '',
@@ -1101,6 +1112,7 @@
         function updateRotationTimerUI() {
             const now = Date.now();
             const currentWindow = getRotationWindowId(now);
+            const currentDay = getMskDayId(now);
             const nextWindowStartUtcMs = (currentWindow + 1) * ROTATION_INTERVAL_MS - 3 * 3600 * 1000;
             const diffSec = Math.max(0, Math.floor((nextWindowStartUtcMs - now) / 1000));
 
@@ -1111,11 +1123,12 @@
             const timerEl = document.getElementById('quest-rotation-timer');
             if (timerEl) timerEl.textContent = `${h}:${m}:${s}`;
 
-            if (currentWindow !== state.lastRotationWindow) {
+            if (currentWindow !== state.lastRotationWindow || currentDay !== state.lastMskDay) {
                 state.lastRotationWindow = currentWindow;
+                state.lastMskDay = currentDay;
                 if (state.currentUser && !isUserActivelyBanned(state.currentUser)) {
                     renderQuests();
-                    showToast('Список повторяемых задач обновился!', 'info');
+                    showToast('Список заданий обновился!', 'info');
                 }
             }
         }
@@ -1200,7 +1213,6 @@
             document.getElementById('header-faction').textContent = u.faction;
             document.getElementById('header-rank').textContent = u.rank || '';
 
-            // Если срок бана истек — снимаем блокировку автоматически
             if (u.isBanned && u.banUntil && Date.now() >= u.banUntil) {
                 await updateDoc(doc(db, 'users', u.uid), {
                     isBanned: false,
@@ -1212,7 +1224,6 @@
                 return;
             }
 
-            // Проверка на активный бан (ЧС мероприятия)
             if (u.role !== 'admin' && isUserActivelyBanned(u)) {
                 showOnlyScreen('banned-screen');
                 document.getElementById('ban-view-nick').textContent = `${u.nickname} (${u.faction})`;
@@ -1291,6 +1302,7 @@
                         statsUrl,
                         regStatus: 'pending',
                         regRejectReason: '',
+                        isLeadership: false,
                         isBanned: false,
                         banReason: '',
                         banUntil: null,
@@ -1339,8 +1351,21 @@
             if (!u) return;
 
             const isAdmin = u.role === 'admin';
+            const hasLeadership = !!u.isLeadership || isAdmin;
+
             document.getElementById('header-role-badge').classList.toggle('hidden', !isAdmin);
+            document.getElementById('header-leadership-badge').classList.toggle('hidden', !u.isLeadership);
+            document.getElementById('stat-leadership-badge').classList.toggle('hidden', !u.isLeadership);
             document.getElementById('tab-btn-admin').classList.toggle('hidden', !isAdmin);
+
+            // Показываем кнопку фильтра «Руководство» тем, у кого открыт доступ
+            const leaderFilterBtn = document.getElementById('q-filter-leadership');
+            if (leaderFilterBtn) {
+                leaderFilterBtn.classList.toggle('hidden', !hasLeadership);
+                if (!hasLeadership && state.questFilter === 'leadership') {
+                    state.questFilter = 'all';
+                }
+            }
 
             const prog = calculatePlayerProgress(u.exp || 0);
 
@@ -1427,20 +1452,32 @@
             if (!state.currentUser) return;
 
             const currentWindow = getRotationWindowId();
-            const activeRepeatable = getActiveRotatedQuests(state.quests, currentWindow);
+            const currentDay = getMskDayId();
+            const canSeeLeadership = !!state.currentUser.isLeadership || state.currentUser.role === 'admin';
+
+            const activeRotated = getActiveRotatedQuests(state.quests, currentWindow);
+            const dailyOnceQuests = state.quests
+                .filter(q => q.type === 'daily_once')
+                .sort((a, b) => (a.id || '').localeCompare(b.id || ''));
             const oneTimeQuests = state.quests
                 .filter(q => q.type === 'one_time')
                 .sort((a, b) => (a.id || '').localeCompare(b.id || ''));
-
-            const totalRepeatableCount = state.quests.filter(q => q.type !== 'one_time').length;
+            const leadershipQuests = canSeeLeadership
+                ? state.quests.filter(q => q.type === 'leadership').sort((a, b) => (a.id || '').localeCompare(b.id || ''))
+                : [];
 
             const poolBadge = document.getElementById('quest-pool-badge');
             if (poolBadge) {
-                poolBadge.textContent = `В ротации: ${activeRepeatable.length} из ${totalRepeatableCount} • Сезонных: ${oneTimeQuests.length}`;
+                let text = `Ротация: ${activeRotated.length} • Раз в день: ${dailyOnceQuests.length} • Сезонных: ${oneTimeQuests.length}`;
+                if (canSeeLeadership) text += ` • Руководство: ${leadershipQuests.length}`;
+                poolBadge.textContent = text;
             }
 
-            const combinedPool = [...activeRepeatable, ...oneTimeQuests];
-            const filtered = combinedPool.filter(q => state.questFilter === 'all' || q.type === state.questFilter);
+            const combinedPool = [...activeRotated, ...dailyOnceQuests, ...oneTimeQuests, ...leadershipQuests];
+            const filtered = combinedPool.filter(q => {
+                const qType = q.type || 'daily';
+                return state.questFilter === 'all' || qType === state.questFilter;
+            });
 
             if (filtered.length === 0) {
                 grid.innerHTML = `<div class="col-span-full card-glass rounded-2xl p-8 text-center text-gray-500 text-sm">Заданий по выбранному фильтру пока нет.</div>`;
@@ -1451,33 +1488,52 @@
             const isLockedByTime = state.season.lockSubmissions && (status.phase === 'ended' || status.phase === 'upcoming');
 
             grid.innerHTML = filtered.map(q => {
-                const isOneTime = q.type === 'one_time';
-                const alreadyDoneOneTime = isOneTime && state.submissions.some(s =>
+                const qType = q.type || 'daily';
+
+                const alreadyDoneOneTime = qType === 'one_time' && state.submissions.some(s =>
                     s.userId === state.currentUser.uid && s.questId === q.id && (s.status === 'pending' || s.status === 'approved')
                 );
-                const alreadyDoneInRotation = !isOneTime && state.submissions.some(s =>
+                const alreadyDoneToday = qType === 'daily_once' && state.submissions.some(s =>
+                    s.userId === state.currentUser.uid &&
+                    s.questId === q.id &&
+                    (s.status === 'pending' || s.status === 'approved') &&
+                    getMskDayId(s.timestamp) === currentDay
+                );
+                const alreadyDoneInRotation = qType === 'daily' && state.submissions.some(s =>
                     s.userId === state.currentUser.uid &&
                     s.questId === q.id &&
                     (s.status === 'pending' || s.status === 'approved') &&
                     getRotationWindowId(s.timestamp) === currentWindow
                 );
 
+                // Бейдж типа задания
+                let typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-400">Ротация (3ч)</span>`;
+                if (qType === 'daily_once') {
+                    typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">Раз в день</span>`;
+                } else if (qType === 'one_time') {
+                    typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-400">Сезонное (1 раз)</span>`;
+                } else if (qType === 'leadership') {
+                    typeBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400"><i class="fa-solid fa-crown mr-1"></i>Для руководства</span>`;
+                }
+
                 let actionBtn = `<button onclick="openSubmitModal('${q.id}')" class="w-full py-2 rounded-xl bg-[#22252e] hover:bg-amber-500 hover:text-black text-white text-xs font-bold transition">Сдать отчет</button>`;
                 if (alreadyDoneOneTime) {
-                    actionBtn = `<button disabled class="w-full py-2 rounded-xl bg-[#101114] text-gray-500 text-xs font-bold cursor-not-allowed">Выполнено / На проверке</button>`;
+                    actionBtn = `<button disabled class="w-full py-2 rounded-xl bg-[#101114] text-gray-500 text-xs font-bold cursor-not-allowed">Выполнено за сезон</button>`;
+                } else if (alreadyDoneToday) {
+                    actionBtn = `<button disabled class="w-full py-2 rounded-xl bg-[#101114] text-gray-500 text-xs font-bold cursor-not-allowed">Выполнено сегодня (сброс в 00:00 МСК)</button>`;
                 } else if (alreadyDoneInRotation) {
-                    actionBtn = `<button disabled class="w-full py-2 rounded-xl bg-[#101114] text-gray-500 text-xs font-bold cursor-not-allowed">Выполнено в этом цикле (до смены списка)</button>`;
+                    actionBtn = `<button disabled class="w-full py-2 rounded-xl bg-[#101114] text-gray-500 text-xs font-bold cursor-not-allowed">Выполнено в этом цикле (3ч)</button>`;
                 } else if (isLockedByTime) {
                     actionBtn = `<button disabled class="w-full py-2 rounded-xl bg-[#101114] text-red-400/70 text-xs font-bold cursor-not-allowed">${status.phase === 'ended' ? 'Сезон завершён' : 'Сезон ещё не начался'}</button>`;
                 }
 
+                const cardBorder = qType === 'leadership' ? 'border-indigo-500/30 hover:border-indigo-400/60' : 'hover:border-amber-500/40';
+
                 return `
-                    <div class="card-glass rounded-2xl p-5 flex flex-col justify-between hover:border-amber-500/40 transition">
+                    <div class="card-glass rounded-2xl p-5 flex flex-col justify-between ${cardBorder} transition">
                         <div>
                             <div class="flex justify-between items-start gap-2 mb-2">
-                                <span class="text-[11px] font-bold px-2 py-0.5 rounded ${isOneTime ? 'bg-purple-500/20 text-purple-400' : 'bg-blue-500/20 text-blue-400'}">
-                                    ${isOneTime ? 'Единоразовое' : 'Повторяемое'}
-                                </span>
+                                ${typeBadge}
                                 <span class="text-sm font-black text-amber-400 font-hud">+${q.rewardExp} EXP</span>
                             </div>
                             <h4 class="text-base font-bold text-white mb-1.5">${q.title}</h4>
@@ -1534,11 +1590,12 @@
                 const lvl = calculatePlayerProgress(u.exp || 0).level;
                 const rankIcon = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
                 const isMe = u.uid === state.currentUser.uid;
+                const leadTag = u.isLeadership ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-400 ml-1">РУК</span>` : '';
 
                 return `
                     <tr class="${isMe ? 'bg-amber-500/10' : 'hover:bg-[#1a1d24]'}">
                         <td class="p-4 font-black text-white">${rankIcon}</td>
-                        <td class="p-4 font-bold text-white">${u.nickname}</td>
+                        <td class="p-4 font-bold text-white">${u.nickname}${leadTag}</td>
                         <td class="p-4"><span class="text-xs font-bold px-2 py-0.5 rounded bg-[#272a33] text-gray-300">${u.faction}</span> <span class="text-xs text-gray-400 ml-1">${u.rank || ''}</span></td>
                         <td class="p-4 font-bold text-amber-400">${lvl} ур.</td>
                         <td class="p-4 text-right font-mono font-bold text-white">${u.exp || 0} EXP</td>
@@ -1550,6 +1607,10 @@
         window.openSubmitModal = (questId) => {
             const quest = state.quests.find(q => q.id === questId);
             if (!quest) return;
+            if (quest.type === 'leadership' && !state.currentUser.isLeadership && state.currentUser.role !== 'admin') {
+                showToast('Это задание доступно только руководству!', 'error');
+                return;
+            }
             document.getElementById('modal-quest-id').value = quest.id;
             document.getElementById('modal-quest-title').textContent = quest.title;
             document.getElementById('modal-quest-exp').textContent = `+${quest.rewardExp} EXP`;
@@ -1568,6 +1629,11 @@
             const questId = document.getElementById('modal-quest-id').value;
             const proofUrl = document.getElementById('modal-proof-url').value.trim();
             const quest = state.quests.find(q => q.id === questId);
+
+            if (quest.type === 'leadership' && !state.currentUser.isLeadership && state.currentUser.role !== 'admin') {
+                showToast('Нет доступа к заданиям руководства!', 'error');
+                return;
+            }
 
             await addDoc(collection(db, 'submissions'), {
                 userId: state.currentUser.uid,
@@ -1613,7 +1679,18 @@
             showToast(`Ник ${nick} скопирован!`, 'info');
         };
 
-        // ФУНКЦИИ МОДАЛЬНОГО ОКНА БЛОКИРОВКИ (ЧС)
+        // ВЫДАЧА / СНЯТИЕ СТАТУСА РУКОВОДСТВА
+        window.adminToggleLeadership = async (uid, nickname, currentStatus) => {
+            const nextStatus = !currentStatus;
+            await updateDoc(doc(db, 'users', uid), { isLeadership: nextStatus });
+            showToast(
+                nextStatus
+                    ? `Бойцу ${nickname} открыт доступ к заданиям руководства!`
+                    : `Статус руководства снят с ${nickname}.`,
+                'success'
+            );
+        };
+
         window.openBanModal = (uid, nickname) => {
             if (uid === state.currentUser.uid) {
                 showToast('Нельзя заблокировать самого себя!', 'error');
@@ -1864,15 +1941,23 @@
 
             tbody.innerHTML = users.map(u => {
                 const isAdmin = u.role === 'admin';
+                const isLead = !!u.isLeadership;
                 const banned = isUserActivelyBanned(u);
 
-                let statusBadge = isAdmin
-                    ? `<span class="px-2 py-0.5 rounded text-xs font-bold bg-red-500/20 text-red-400">СЛЕДЯЩИЙ (ADMIN)</span>`
-                    : `<span class="px-2 py-0.5 rounded text-xs font-bold bg-gray-500/20 text-gray-400">Боец</span>`;
+                let statusBadges = [];
+                if (isAdmin) {
+                    statusBadges.push(`<span class="px-2 py-0.5 rounded text-xs font-bold bg-red-500/20 text-red-400">СЛЕДЯЩИЙ</span>`);
+                } else {
+                    statusBadges.push(`<span class="px-2 py-0.5 rounded text-xs font-bold bg-gray-500/20 text-gray-400">Боец</span>`);
+                }
+                if (isLead) {
+                    statusBadges.push(`<span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/20 text-indigo-400"><i class="fa-solid fa-crown mr-1"></i>Руководство</span>`);
+                }
 
+                let statusHtml = `<div class="flex flex-wrap gap-1">${statusBadges.join('')}</div>`;
                 if (banned) {
                     const untilStr = u.banUntil ? `до ${formatLogDate(u.banUntil)}` : 'навсегда';
-                    statusBadge = `
+                    statusHtml = `
                         <div class="space-y-0.5">
                             <span class="px-2 py-0.5 rounded text-xs font-bold bg-red-600 text-white"><i class="fa-solid fa-ban mr-1"></i>В ЧС (${untilStr})</span>
                             <div class="text-[11px] text-red-400 max-w-[200px] truncate" title="${u.banReason || ''}">${u.banReason || ''}</div>
@@ -1880,9 +1965,15 @@
                     `;
                 }
 
+                const leadBtn = isAdmin ? '' : `
+                    <button onclick="adminToggleLeadership('${u.uid}', '${u.nickname}', ${isLead})" class="px-2.5 py-1 rounded ${isLead ? 'bg-indigo-500 text-white hover:bg-indigo-600' : 'bg-indigo-500/20 text-indigo-400 hover:bg-indigo-500 hover:text-white'} text-xs font-bold transition">
+                        ${isLead ? 'Снять рук.' : 'Руководство'}
+                    </button>
+                `;
+
                 const banBtn = isAdmin ? '' : (banned
                     ? `<button onclick="adminUnbanUser('${u.uid}', '${u.nickname}')" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500 hover:text-black text-xs font-bold transition">Разбанить</button>`
-                    : `<button onclick="openBanModal('${u.uid}', '${u.nickname}')" class="px-2.5 py-1 rounded bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white text-xs font-bold transition">ЧС / Бан</button>`
+                    : `<button onclick="openBanModal('${u.uid}', '${u.nickname}')" class="px-2.5 py-1 rounded bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white text-xs font-bold transition">ЧС</button>`
                 );
 
                 return `
@@ -1896,14 +1987,15 @@
                             ${u.statsUrl ? `<a href="${u.statsUrl}" target="_blank" class="text-blue-400 hover:underline text-xs">/stats</a>` : '—'}
                         </td>
                         <td class="p-4 font-mono font-bold text-amber-400">${u.exp || 0} EXP</td>
-                        <td class="p-4">${statusBadge}</td>
-                        <td class="p-4 text-right space-x-1.5 whitespace-nowrap">
+                        <td class="p-4">${statusHtml}</td>
+                        <td class="p-4 text-right space-x-1 whitespace-nowrap">
                             <button onclick="adminEditUserExp('${u.uid}', '${u.nickname}', ${u.exp || 0})" class="px-2.5 py-1 rounded bg-[#272a33] hover:bg-amber-500 hover:text-black text-xs font-bold transition">
                                 ± EXP
                             </button>
+                            ${leadBtn}
                             ${banBtn}
                             <button onclick="adminToggleAdminRole('${u.uid}', '${u.nickname}', '${u.role}')" class="px-2.5 py-1 rounded ${isAdmin ? 'bg-red-500/20 text-red-400 hover:bg-red-500 hover:text-white' : 'bg-sky-500/20 text-sky-400 hover:bg-sky-500 hover:text-black'} text-xs font-bold transition">
-                                ${isAdmin ? 'Снять админа' : 'Назначить админом'}
+                                ${isAdmin ? 'Снять адм.' : 'Админ'}
                             </button>
                         </td>
                     </tr>
@@ -1919,29 +2011,37 @@
             if (!qList || !rList) return;
 
             if (totalQBadge) {
-                const repCount = state.quests.filter(q => q.type !== 'one_time').length;
+                const rotCount = state.quests.filter(q => (q.type || 'daily') === 'daily').length;
+                const dayCount = state.quests.filter(q => q.type === 'daily_once').length;
                 const oneCount = state.quests.filter(q => q.type === 'one_time').length;
-                totalQBadge.textContent = `Повторяемых: ${repCount} (ротация по ${ACTIVE_QUESTS_LIMIT}) • Сезонных: ${oneCount}`;
+                const leadCount = state.quests.filter(q => q.type === 'leadership').length;
+                totalQBadge.textContent = `Ротация: ${rotCount} • День: ${dayCount} • Сезон: ${oneCount} • Рук: ${leadCount}`;
             }
 
             if (seedBanner) {
                 seedBanner.classList.toggle('hidden', state.quests.length > 0 || state.rewards.length > 0);
             }
 
-            qList.innerHTML = state.quests.map(q => `
-                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#101114] border border-[#272a33] text-xs">
-                    <div>
-                        <b class="text-white">${q.title}</b> <span class="text-amber-400 font-bold">(+${q.rewardExp} EXP)</span>
-                        <span class="text-[10px] ml-1 px-1.5 py-0.2 rounded ${q.type === 'one_time' ? 'bg-purple-500/20 text-purple-400' : 'bg-blue-500/20 text-blue-400'}">
-                            ${q.type === 'one_time' ? 'Сезонное' : 'Ротация 3ч'}
-                        </span>
-                        <div class="text-gray-500 truncate max-w-xs">${q.description}</div>
+            qList.innerHTML = state.quests.map(q => {
+                const qType = q.type || 'daily';
+                let badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-400">Ротация 3ч</span>`;
+                if (qType === 'daily_once') badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400">Раз в день</span>`;
+                if (qType === 'one_time') badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-400">Сезонное</span>`;
+                if (qType === 'leadership') badgeHtml = `<span class="text-[10px] ml-1 px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-400">Руководство</span>`;
+
+                return `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#101114] border border-[#272a33] text-xs">
+                        <div>
+                            <b class="text-white">${q.title}</b> <span class="text-amber-400 font-bold">(+${q.rewardExp} EXP)</span>
+                            ${badgeHtml}
+                            <div class="text-gray-500 truncate max-w-xs">${q.description}</div>
+                        </div>
+                        <button onclick="adminDeleteQuest('${q.id}')" class="px-2.5 py-1.5 rounded bg-red-500/20 text-red-400 hover:bg-red-500 hover:text-white font-bold">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
                     </div>
-                    <button onclick="adminDeleteQuest('${q.id}')" class="px-2.5 py-1.5 rounded bg-red-500/20 text-red-400 hover:bg-red-500 hover:text-white font-bold">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
-                </div>
-            `).join('');
+                `;
+            }).join('');
 
             rList.innerHTML = state.rewards.map(r => {
                 const reqExp = getRewardReqExp(r);
@@ -2004,7 +2104,8 @@
             const defaultQuests = [
                 { title: 'Постовая служба', description: 'Отстоять на любом посту базы 30 минут с докладами каждые 10 минут (/time).', rewardExp: 25, type: 'daily' },
                 { title: 'Снабжение ПД', description: 'Доставить 3 фуры боеприпасов в полицейский департамент (/time).', rewardExp: 35, type: 'daily' },
-                { title: 'Работа на заводе', description: 'Изготовить 50 материалов на военном заводе (/jobprogress + /time).', rewardExp: 30, type: 'daily' },
+                { title: 'Ежедневная норма завода', description: 'Изготовить 50 материалов на военном заводе за сутки (/jobprogress + /time).', rewardExp: 40, type: 'daily_once' },
+                { title: 'Проведение собеседования (Рук.)', description: 'Провести полноценный призыв в организацию (/time).', rewardExp: 45, type: 'leadership' },
                 { title: 'Карьерный рост', description: 'Повыситься до 5-го ранга во время действия сезона.', rewardExp: 100, type: 'one_time' }
             ];
             const defaultRewards = [
@@ -2106,7 +2207,7 @@
                 type: document.getElementById('new-q-type').value
             });
             e.target.reset();
-            showToast('Задание добавлено в общий пул!', 'success');
+            showToast('Задание добавлено!', 'success');
         };
 
         window.adminDeleteQuest = async (id) => {
@@ -2170,10 +2271,17 @@
 
         window.filterQuests = (type) => {
             state.questFilter = type;
-            ['all', 'daily', 'one_time'].forEach(f => {
-                document.getElementById(`q-filter-${f}`).className = f === type
-                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-black'
-                    : 'px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white';
+            const canSeeLeadership = !!state.currentUser?.isLeadership || state.currentUser?.role === 'admin';
+            ['all', 'daily', 'daily_once', 'one_time', 'leadership'].forEach(f => {
+                const btn = document.getElementById(`q-filter-${f}`);
+                if (!btn) return;
+                if (f === 'leadership') {
+                    btn.className = `${canSeeLeadership ? '' : 'hidden '}px-3 py-1.5 rounded-lg text-xs font-bold ${f === type ? 'bg-indigo-500 text-white' : 'text-indigo-400 hover:text-white'}`;
+                } else {
+                    btn.className = f === type
+                        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-black'
+                        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white';
+                }
             });
             renderQuests();
         };
